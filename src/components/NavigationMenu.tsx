@@ -75,7 +75,7 @@ export default function NavigationMenu({ items }: NavigationMenuProps) {
   };
 
   return (
-    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
       {items.map((item, idx) => {
         const active = isActive(item);
         const hasDropdown = !!item.dropdown?.length;
@@ -93,7 +93,7 @@ export default function NavigationMenu({ items }: NavigationMenuProps) {
                 <Link
                   href={item.href}
                   onClick={() => setOpenIndex(null)}
-                  className={`inline-flex items-center gap-1 px-3.5 py-2 text-[14.5px] font-medium whitespace-nowrap rounded-[6px] transition-colors duration-200 ${
+                  className={`inline-flex items-center gap-1 px-2 py-2 text-[13px] font-medium whitespace-nowrap rounded-[6px] transition-colors duration-200 xl:px-3.5 xl:text-[14.5px] ${
                     active || isOpen
                       ? "text-white"
                       : "text-[#D1D5DB] hover:text-white"
@@ -117,7 +117,7 @@ export default function NavigationMenu({ items }: NavigationMenuProps) {
             ) : (
               <Link
                 href={item.href}
-                className={`relative inline-flex items-center px-3.5 py-2 text-[14.5px] font-medium whitespace-nowrap rounded-[6px] transition-colors duration-200 ${
+                className={`relative inline-flex items-center px-2 py-2 text-[13px] font-medium whitespace-nowrap rounded-[6px] transition-colors duration-200 xl:px-3.5 xl:text-[14.5px] ${
                   active ? "text-white" : "text-[#D1D5DB] hover:text-white"
                 }`}
               >

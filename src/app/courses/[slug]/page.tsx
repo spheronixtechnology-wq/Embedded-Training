@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Clock,
   Cpu,
-  Download,
   Laptop,
   MonitorPlay,
   Signal,
@@ -19,6 +18,7 @@ import CurriculumAccordion from "@/components/CurriculumAccordion";
 import FAQAccordion from "@/components/FAQAccordion";
 import CourseCard from "@/components/CourseCard";
 import EnquiryForm from "@/components/EnquiryForm";
+import PrintSyllabusButton from "@/components/PrintSyllabusButton";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -52,6 +52,20 @@ export default async function CourseDetailPage({
 
   return (
     <>
+      {/* Official Print-Only Brochure Header (visible only when saving PDF / printing) */}
+      <div className="hidden print:block border-b-2 border-[#005BFF] pb-5 mb-6 px-4 pt-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#005BFF]">
+          Spheronix Technology Pvt. Ltd. • Spheronix Embedded Academy
+        </p>
+        <h1 className="mt-1 text-[28px] font-extrabold text-[#0B1B30]">
+          {course.title} — Official Course Syllabus
+        </h1>
+        <p className="mt-1 text-[13px] text-[#526174]">
+          {course.level} • {course.duration} • {course.mode.join(" / ")} • support@spheronixtechnology.in
+        </p>
+      </div>
+
+      <div className="no-print">
       <PageBanner
         label={`${course.category} • Course ${course.number}`}
         title={course.title}
@@ -78,13 +92,14 @@ export default async function CourseDetailPage({
           </span>
         </div>
       </PageBanner>
+      </div>
 
-      <section className="bg-[#F5F8FC] py-12 lg:py-16">
-        <div className="container-wide grid gap-10 lg:grid-cols-12">
+      <section className="bg-[#F5F8FC] py-12 lg:py-16 print:bg-white print:py-4">
+        <div className="container-wide grid gap-10 lg:grid-cols-12 print:block">
           {/* Main Content */}
-          <div className="space-y-10 lg:col-span-8">
+          <div className="space-y-10 lg:col-span-8 print:space-y-6">
             {/* Preview Image */}
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[12px] border border-[#DFE6EF] bg-[#071829] shadow-sm">
+            <div className="no-print relative aspect-[16/9] overflow-hidden rounded-[12px] border border-[#DFE6EF] bg-[#071829] shadow-sm">
               <Image
                 src={course.image}
                 alt={course.title}
@@ -101,6 +116,19 @@ export default async function CourseDetailPage({
               <p className="mt-3 text-[16px] leading-[1.7] text-[#526174]">
                 {course.fullDescription}
               </p>
+
+              <div className="mt-6 rounded-[8px] border border-[#CFE0FF] bg-[#EBF2FF]/60 p-4">
+                <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#005BFF]">
+                  Who Should Enroll
+                </p>
+                <p className="mt-1 text-[14.5px] leading-[1.55] text-[#0B1B30]">
+                  {course.level === "Beginner"
+                    ? "Engineering students (ECE/EEE/CSE/Mech), recent graduates, and beginners looking to build practical hardware intuition from scratch."
+                    : course.level === "Intermediate"
+                      ? "Learners comfortable with foundational C programming who want hands-on datasheet, peripheral driver, and debugging fluency."
+                      : "Graduates and practicing engineers targeting specialized R&D, automotive ECU, Linux BSP, Edge AI, or senior firmware roles."}
+                </p>
+              </div>
 
               <h3 className="mt-7 text-[19px] font-bold text-[#0B1B30]">
                 Learning Outcomes
@@ -228,7 +256,7 @@ export default async function CourseDetailPage({
             </div>
 
             {/* Course FAQs */}
-            <div>
+            <div className="no-print">
               <h2 className="mb-4 text-[24px] font-bold text-[#0B1B30]">
                 Frequently Asked Questions
               </h2>
@@ -238,14 +266,14 @@ export default async function CourseDetailPage({
                   {
                     question: "How do I receive the detailed syllabus PDF?",
                     answer:
-                      "Use the Download Syllabus enquiry option in the sidebar or contact support@spheronixtechnology.in. (Backend PDF generation is not connected in this frontend build.)",
+                      "Click Download / Print Syllabus (PDF) in the sidebar to save a clean printable brochure directly from your browser.",
                   },
                 ]}
               />
             </div>
 
             {/* Course Enquiry */}
-            <div id="enquire">
+            <div id="enquire" className="no-print">
               <EnquiryForm
                 title={`Enquire About ${course.title}`}
                 subtitle="Request batch schedules, hardware kit details, or syllabus copies."
@@ -257,7 +285,7 @@ export default async function CourseDetailPage({
           </div>
 
           {/* Sticky Information Sidebar */}
-          <aside className="lg:col-span-4">
+          <aside className="no-print lg:col-span-4">
             <div className="sticky top-[104px] space-y-6">
               <div className="rounded-[12px] border border-[#DFE6EF] bg-white p-6 shadow-sm">
                 <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#005BFF]">
@@ -313,16 +341,10 @@ export default async function CourseDetailPage({
                     Enrol Now
                     <ArrowRight className="h-4 w-4" />
                   </a>
-                  <a
-                    href="#enquire"
-                    className="flex h-[48px] w-full items-center justify-center gap-2 rounded-[6px] border border-[#005BFF] bg-white text-[14.5px] font-semibold text-[#005BFF] transition-colors hover:bg-[#EBF2FF]"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download Syllabus
-                  </a>
+                  <PrintSyllabusButton />
                 </div>
-                <p className="mt-3 text-center text-[11.5px] text-[#526174]">
-                  Frontend preview — payment &amp; PDF downloads connect in backend phase.
+                <p className="no-print mt-3 text-center text-[11.5px] text-[#526174]">
+                  Opens browser Print / Save as PDF with clean syllabus formatting.
                 </p>
               </div>
             </div>
@@ -331,7 +353,7 @@ export default async function CourseDetailPage({
       </section>
 
       {/* Related Courses */}
-      <section className="bg-white py-16 border-t border-[#DFE6EF]">
+      <section className="no-print bg-white py-16 border-t border-[#DFE6EF]">
         <div className="container-content">
           <h2 className="text-[28px] font-extrabold text-[#0B1B30]">Related Courses</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

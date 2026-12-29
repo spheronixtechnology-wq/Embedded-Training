@@ -1,4 +1,4 @@
-import { MapPin, Mail, Phone, Clock } from "lucide-react";
+import { MapPin, Mail, Globe, Clock } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
 import EnquiryForm from "@/components/EnquiryForm";
 import { SITE_CONFIG } from "@/data/site";
@@ -63,14 +63,21 @@ export default function ContactPage() {
             <div className="rounded-[12px] border border-[#DFE6EF] bg-white p-6">
               <div className="flex items-start gap-3.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#EBF2FF] text-[#005BFF]">
-                  <Phone className="h-5 w-5" />
+                  <Globe className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-[16.5px] font-bold text-[#0B1B30]">Phone</h2>
-                  <p className="mt-1 text-[14.5px] font-semibold text-[#0B1B30]">
-                    {SITE_CONFIG.phone}
+                  <h2 className="text-[16.5px] font-bold text-[#0B1B30]">Official Website</h2>
+                  <a
+                    href={SITE_CONFIG.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 block text-[14.5px] font-semibold text-[#005BFF] hover:text-[#0045D8]"
+                  >
+                    spheronixtechnology.in
+                  </a>
+                  <p className="text-[12.5px] text-[#526174]">
+                    {SITE_CONFIG.companyName}
                   </p>
-                  <p className="text-[12px] text-[#526174]">{SITE_CONFIG.phoneNote}</p>
                 </div>
               </div>
             </div>

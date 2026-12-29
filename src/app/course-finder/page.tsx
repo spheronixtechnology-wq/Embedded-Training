@@ -19,7 +19,7 @@ export default function CourseFinderPage() {
           { label: "Learning", href: "/learning" },
           { label: "Course Finder" },
         ]}
-        image="/images/hero-pcb.jpg"
+        image="/images/sensors-chips.jpg"
       />
       <section className="bg-[#F5F8FC] min-h-[520px]">
         <CourseFinderWizard />

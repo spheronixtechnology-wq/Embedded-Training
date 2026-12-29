@@ -21,6 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://spheronixtechnology.in"),
   title: {
     default: "Spheronix Embedded Academy | Embedded Systems & Firmware Training",
     template: "%s | Spheronix Embedded Academy",
@@ -35,6 +36,29 @@ export const metadata: Metadata = {
     "IoT Development",
     "Spheronix Embedded Academy",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Spheronix Embedded Academy",
+    title: "Spheronix Embedded Academy | Embedded Systems & Firmware Training",
+    description:
+      "Practical embedded programming, STM32, ARM Cortex-M, FreeRTOS, Embedded Linux, and IoT training by Spheronix Technology Pvt. Ltd.",
+    images: [
+      {
+        url: "/images/hero-pcb.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Spheronix Embedded Academy microcontroller development board",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Spheronix Embedded Academy | Embedded Systems & Firmware Training",
+    description:
+      "Master embedded programming, microcontrollers, RTOS, and IoT through hands-on hardware training.",
+    images: ["/images/hero-pcb.jpg"],
+  },
 };
 
 export default function RootLayout({

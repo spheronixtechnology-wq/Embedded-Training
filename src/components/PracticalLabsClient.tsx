@@ -1,15 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Cpu, Clock, Lightbulb, CheckCircle2, ChevronDown } from "lucide-react";
 import { LAB_CHALLENGES, LAB_TRACKS } from "@/data/labs";
 import CodeBlock from "./CodeBlock";
 
 export default function PracticalLabsClient() {
-  const [activeTrack, setActiveTrack] = useState("all");
+  const searchParams = useSearchParams();
+  const trackParam = searchParams.get("track");
+  const validTrack = LAB_TRACKS.some((t) => t.id === trackParam) ? trackParam! : "all";
+
+  const [lastTrackParam, setLastTrackParam] = useState(validTrack);
+  const [activeTrack, setActiveTrack] = useState(validTrack);
   const [difficulty, setDifficulty] = useState("All");
   const [selectedId, setSelectedId] = useState(LAB_CHALLENGES[0].id);
   const [showHints, setShowHints] = useState(false);
+
+  if (validTrack !== lastTrackParam) {
+    setLastTrackParam(validTrack);
+    setActiveTrack(validTrack);
+    setShowHints(false);
+  }
 
   const filtered = LAB_CHALLENGES.filter((c) => {
     const matchTrack = activeTrack === "all" || c.track === activeTrack;

@@ -17,9 +17,8 @@ export const SITE_CONFIG = {
   tagline: "Silicon to Cloud Embedded Engineering Training",
   website: "https://spheronixtechnology.in",
   email: "support@spheronixtechnology.in",
-  // Update with the official academy hotline before production launch
-  phone: "+91 (080) 4120-0000",
-  phoneNote: "Replace with verified academy phone number",
+  // Add official academy phone number here once confirmed
+  phone: "",
   address: {
     line1: "5th Floor, No. 8 & 9, Shantipura Main Road",
     line2: "Phase II, Electronic City, Konappana Agrahara",
@@ -30,46 +29,42 @@ export const SITE_CONFIG = {
     { day: "Saturday", time: "10:00 AM – 4:00 PM IST" },
     { day: "Sunday", time: "Closed (Lab Access by Schedule)" },
   ],
-  socials: [
-    { name: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
-    { name: "YouTube", href: "https://www.youtube.com", icon: "youtube" },
-    { name: "GitHub", href: "https://github.com", icon: "github" },
-    { name: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
-  ],
+  // Add verified Spheronix social media profile URLs here once ready
+  socials: [] as { name: string; href: string; icon: string }[],
 };
 
-// Configurable company-approved academy statistics (illustrative defaults; update with verified figures)
+// Real, verifiable curriculum counts published on this academy website
 export const ACADEMY_STATS = [
   {
-    id: "students",
-    value: 3200,
-    suffix: "+",
-    label: "Students Trained",
-    description: "Engineers & graduates mentored across batches",
+    id: "courses",
+    value: 20,
+    suffix: "",
+    label: "Structured Courses",
+    description: "Electronics, C/C++, STM32, RTOS, Linux & PCB",
     icon: "users",
   },
   {
-    id: "projects",
-    value: 180,
-    suffix: "+",
-    label: "Practical Projects",
-    description: "Hardware-verified firmware & IoT builds",
+    id: "paths",
+    value: 9,
+    suffix: "",
+    label: "Learning Paths",
+    description: "Step-by-step roadmaps from basics to advanced",
     icon: "cpu",
   },
   {
-    id: "technologies",
-    value: 28,
-    suffix: "+",
-    label: "Technologies Covered",
-    description: "MCUs, RTOS, protocols, cloud & PCB tools",
+    id: "careers",
+    value: 8,
+    suffix: "",
+    label: "Career Tracks",
+    description: "Role-aligned embedded engineering pathways",
     icon: "layers",
   },
   {
-    id: "hours",
-    value: 12000,
+    id: "technologies",
+    value: 20,
     suffix: "+",
-    label: "Training Hours",
-    description: "Structured lab, lecture & debugging sessions",
+    label: "Core Technologies",
+    description: "MCUs, RTOS, buses, wireless, cloud & tools",
     icon: "clock",
   },
 ];
@@ -157,6 +152,12 @@ export const NAV_ITEMS: NavItem[] = [
         description: "Real-world engineering puzzles with annotated solutions.",
         icon: "terminal",
       },
+      {
+        label: "Final-Year Projects",
+        href: "/projects",
+        description: "Hardware-verified EV, Robotics, IoT & Linux capstone builds.",
+        icon: "cpu",
+      },
     ],
   },
   {
@@ -176,6 +177,12 @@ export const NAV_ITEMS: NavItem[] = [
         icon: "graduation-cap",
       },
       {
+        label: "Internships",
+        href: "/internships",
+        description: "Project-based engineering sprints with lab hardware access.",
+        icon: "briefcase",
+      },
+      {
         label: "Faculty Development",
         href: "/college-training#fdp",
         description: "Hands-on workshops equipping educators on modern MCUs.",
@@ -190,16 +197,16 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
+    label: "Engineering Insights",
+    href: "/insights",
+  },
+  {
     label: "Student Feedback",
     href: "/feedback",
   },
   {
     label: "Contact",
     href: "/contact",
-  },
-  {
-    label: "Engineering Insights",
-    href: "/insights",
   },
 ];
 
@@ -228,7 +235,7 @@ export const FOOTER_COLUMNS = [
     title: "Resources",
     links: [
       { label: "Engineering Insights", href: "/insights" },
-      { label: "Free Tutorials", href: "/insights?category=Tutorials" },
+      { label: "Articles & Tutorials", href: "/insights" },
       { label: "Projects", href: "/projects" },
       { label: "Student Feedback", href: "/feedback" },
       { label: "Certificate Verification", href: "/verify-certificate" },

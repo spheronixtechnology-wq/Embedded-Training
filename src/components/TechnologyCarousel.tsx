@@ -15,10 +15,10 @@ export default function TechnologyCarousel() {
             Technologies Covered
           </p>
           <h2 className="mt-3 text-[30px] font-extrabold leading-[1.18] tracking-[-0.02em] text-[#0B1B30] sm:text-[36px] lg:text-[40px]">
-            Technologies Across the Embedded Engineering Stack
+            Tools, Chips &amp; Platforms You Will Learn
           </h2>
-          <p className="mx-auto mt-4 max-w-[680px] text-[16.5px] leading-[1.6] text-[#526174] sm:text-[17.5px]">
-            Explore the hardware platforms, development tools and communication protocols used in modern embedded systems.
+          <p className="mx-auto mt-4 max-w-[660px] text-[16.5px] leading-[1.6] text-[#526174] sm:text-[17.5px]">
+            From beginner boards like Arduino to industry-standard STM32, ESP32, FreeRTOS, Embedded Linux, and KiCad PCB tools.
           </p>
         </ScrollReveal>
       </div>
@@ -38,7 +38,7 @@ export default function TechnologyCarousel() {
           {doubled.map((tech, idx) => (
             <div
               key={`${tech.id}-${idx}`}
-              className="mx-2.5 flex h-[74px] w-[172px] shrink-0 items-center justify-center gap-3 rounded-[10px] border border-[#DFE6EF] bg-[#F5F8FC]/70 px-4 transition-all duration-200 hover:border-[#005BFF]/45 hover:bg-white hover:shadow-md hover:shadow-[#005BFF]/8"
+              className="mx-2.5 flex h-[74px] w-[190px] shrink-0 items-center justify-center gap-3 rounded-[10px] border border-[#DFE6EF] bg-[#F5F8FC]/70 px-4 transition-all duration-200 hover:border-[#005BFF]/45 hover:bg-white hover:shadow-md hover:shadow-[#005BFF]/8"
             >
               <span
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px] font-mono text-[11px] font-bold tracking-tight text-white shadow-xs"

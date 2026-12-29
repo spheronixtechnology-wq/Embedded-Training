@@ -7,6 +7,7 @@ import { NAV_ITEMS } from "@/data/site";
 import BrandLogo from "./BrandLogo";
 import NavigationMenu from "./NavigationMenu";
 import MobileMenu from "./MobileMenu";
+import GlobalSearch from "./GlobalSearch";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -37,16 +38,18 @@ export default function Header() {
             <BrandLogo />
           </Link>
 
-          <NavigationMenu items={NAV_ITEMS} />
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-white/15 text-white transition-colors hover:border-[#147BFF] hover:text-[#147BFF] lg:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <NavigationMenu items={NAV_ITEMS} />
+            <GlobalSearch />
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border border-white/15 text-white transition-colors hover:border-[#147BFF] hover:text-[#147BFF] lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 

@@ -1,136 +1,84 @@
-"use client";
-
-import { useState } from "react";
-import { Award, Search, CheckCircle2, Info } from "lucide-react";
+import { Award, Mail, ShieldCheck } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import { SITE_CONFIG } from "@/data/site";
+import type { Metadata } from "next";
 
-const DEMO_CERTS: Record<string, { holder: string; course: string; date: string; grade: string }> = {
-  "SPH-2026-STM-0104": {
-    holder: "Demo Learner Profile",
-    course: "STM32 Microcontroller Programming",
-    date: "November 2026",
-    grade: "Verified Demonstration Record",
-  },
-  "SPH-2026-RTOS-0218": {
-    holder: "Demo Learner Profile",
-    course: "FreeRTOS",
-    date: "October 2026",
-    grade: "Verified Demonstration Record",
-  },
+export const metadata: Metadata = {
+  title: "Certificate Verification",
+  description:
+    "How employers and colleges can verify genuine Spheronix Embedded Academy training and internship certificates.",
 };
 
 export default function VerifyCertificatePage() {
-  const [code, setCode] = useState("SPH-2026-STM-0104");
-  const [searched, setSearched] = useState(false);
-
-  const normalized = code.trim().toUpperCase();
-  const match = DEMO_CERTS[normalized];
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSearched(true);
-  };
-
   return (
     <>
       <PageBanner
-        label="Credential Portal (UI Preview)"
+        label="Credential Verification"
         title="Certificate Verification"
-        description="Verify Spheronix Embedded Academy training and internship credentials by entering the unique certificate ID."
+        description="Confirm authenticity of Spheronix Embedded Academy training and internship certificates issued by Spheronix Technology Pvt. Ltd."
         breadcrumbs={[{ label: "Verify Certificate" }]}
       />
 
       <section className="bg-[#F5F8FC] py-16 lg:py-20">
         <div className="container-content max-w-2xl">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-[12px] border border-[#DFE6EF] bg-white p-6 shadow-sm sm:p-8"
-          >
-            <label
-              htmlFor="cert-id"
-              className="block text-[14px] font-bold text-[#0B1B30]"
-            >
-              Enter Certificate ID
-            </label>
-            <div className="mt-2.5 flex flex-col gap-3 sm:flex-row">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#526174]" />
-                <input
-                  id="cert-id"
-                  type="text"
-                  value={code}
-                  onChange={(e) => {
-                    setCode(e.target.value);
-                    setSearched(false);
-                  }}
-                  placeholder="e.g. SPH-2026-STM-0104"
-                  className="h-12 w-full rounded-[6px] border border-[#DFE6EF] bg-[#F5F8FC] pl-10 pr-4 font-mono text-[14px] text-[#0B1B30] uppercase focus:border-[#005BFF] focus:bg-white focus:outline-none"
-                />
+          <div className="rounded-[12px] border border-[#DFE6EF] bg-white p-7 shadow-sm sm:p-10">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-[#EBF2FF] text-[#005BFF]">
+                <ShieldCheck className="h-6 w-6" />
+              </span>
+              <div>
+                <h2 className="text-[22px] font-bold text-[#0B1B30]">
+                  Official Verification Process
+                </h2>
+                <p className="text-[13.5px] text-[#526174]">
+                  No mock or demo records are shown on this page.
+                </p>
               </div>
-              <button
-                type="submit"
-                className="h-12 rounded-[6px] bg-[#005BFF] px-7 text-[14.5px] font-semibold text-white hover:bg-[#0045D8]"
-              >
-                Verify
-              </button>
             </div>
-            <p className="mt-3 text-[12.5px] text-[#526174]">
-              Frontend demo IDs to test:{" "}
-              <code className="rounded bg-[#F5F8FC] px-1.5 py-0.5 font-mono text-[#0B1B30]">
-                SPH-2026-STM-0104
-              </code>{" "}
-              or{" "}
-              <code className="rounded bg-[#F5F8FC] px-1.5 py-0.5 font-mono text-[#0B1B30]">
-                SPH-2026-RTOS-0218
-              </code>
+
+            <p className="mt-5 text-[15.5px] leading-[1.7] text-[#526174]">
+              Automated online lookup is not yet connected to a live credential database in this frontend release. To verify a genuine training or internship certificate right now, please send the recipient&apos;s full name and certificate ID to our team:
             </p>
-          </form>
 
-          {searched && (
-            <div className="mt-6">
-              {match ? (
-                <div className="rounded-[12px] border border-emerald-200 bg-white p-6 shadow-sm">
-                  <div className="flex items-center gap-2.5 text-emerald-700 font-bold text-[15px]">
-                    <CheckCircle2 className="h-5 w-5" />
-                    Demo Credential Matched
-                  </div>
-                  <div className="mt-4 grid gap-3 text-[14px] sm:grid-cols-2">
-                    <div className="rounded-[8px] bg-[#F5F8FC] p-3">
-                      <p className="text-[12px] text-[#526174]">Certificate ID</p>
-                      <p className="font-mono font-bold text-[#0B1B30]">{normalized}</p>
-                    </div>
-                    <div className="rounded-[8px] bg-[#F5F8FC] p-3">
-                      <p className="text-[12px] text-[#526174]">Program</p>
-                      <p className="font-bold text-[#0B1B30]">{match.course}</p>
-                    </div>
-                    <div className="rounded-[8px] bg-[#F5F8FC] p-3">
-                      <p className="text-[12px] text-[#526174]">Recipient</p>
-                      <p className="font-bold text-[#0B1B30]">{match.holder}</p>
-                    </div>
-                    <div className="rounded-[8px] bg-[#F5F8FC] p-3">
-                      <p className="text-[12px] text-[#526174]">Issue Date</p>
-                      <p className="font-bold text-[#0B1B30]">{match.date}</p>
-                    </div>
-                  </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[
+                { step: "1", title: "Send Details", desc: "Share the certificate ID and full learner name." },
+                { step: "2", title: "Record Check", desc: "Our team verifies against official cohort records." },
+                { step: "3", title: "Confirmation", desc: "Receive written authenticity confirmation by email." },
+              ].map((s) => (
+                <div
+                  key={s.step}
+                  className="rounded-[8px] border border-[#DFE6EF] bg-[#F5F8FC] p-4"
+                >
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#005BFF] text-[12px] font-bold text-white">
+                    {s.step}
+                  </span>
+                  <h3 className="mt-2.5 text-[14.5px] font-bold text-[#0B1B30]">{s.title}</h3>
+                  <p className="mt-1 text-[12.5px] leading-[1.5] text-[#526174]">{s.desc}</p>
                 </div>
-              ) : (
-                <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-6 text-[14.5px] text-amber-900">
-                  No demonstration record matched <strong>{normalized}</strong>. Live credential lookup requires future backend database integration.
-                </div>
-              )}
+              ))}
             </div>
-          )}
 
-          <div className="mt-6 flex items-start gap-2.5 rounded-[10px] border border-[#CFE0FF] bg-[#EBF2FF] p-4 text-[13.5px] text-[#0B1B30]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#005BFF]" />
-            <span>
-              <Award className="inline h-3.5 w-3.5 mr-1 text-[#005BFF]" />
-              This verification screen is a static frontend UI preview using local sample records only.
-            </span>
+            <div className="mt-6 rounded-[10px] border border-[#CFE0FF] bg-[#EBF2FF]/70 p-5">
+              <p className="flex items-center gap-2 text-[14.5px] font-bold text-[#0B1B30]">
+                <Mail className="h-4.5 w-4.5 text-[#005BFF]" />
+                <a
+                  href={`mailto:${SITE_CONFIG.email}?subject=Certificate%20Verification%20Request`}
+                  className="text-[#005BFF] hover:text-[#0045D8]"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </p>
+              <p className="mt-2 flex items-start gap-2 text-[13.5px] text-[#526174]">
+                <Award className="mt-0.5 h-4 w-4 shrink-0 text-[#005BFF]" />
+                <span>
+                  Include the certificate ID, full name on the certificate, program name, and your organization or college email for prompt confirmation.
+                </span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
     </>
   );
 }
-

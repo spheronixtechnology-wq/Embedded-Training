@@ -1,6 +1,9 @@
+import { Suspense } from "react";
 import PageBanner from "@/components/PageBanner";
 import PracticalLabsClient from "@/components/PracticalLabsClient";
+import EmbeddedQuiz from "@/components/EmbeddedQuiz";
 import FinalCTASection from "@/components/FinalCTASection";
+import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import { Cpu, Bug, Activity } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -63,7 +66,20 @@ export default function PracticalLabsPage() {
       </section>
 
       <section className="bg-[#F5F8FC]">
-        <PracticalLabsClient />
+        <Suspense
+          fallback={
+            <div className="container-wide py-12 space-y-4">
+              <LoadingSkeleton className="h-12 w-full max-w-xl" />
+              <LoadingSkeleton className="h-80 w-full" />
+            </div>
+          }
+        >
+          <PracticalLabsClient />
+        </Suspense>
+      </section>
+
+      <section className="bg-white border-t border-[#DFE6EF]">
+        <EmbeddedQuiz />
       </section>
 
       <FinalCTASection />

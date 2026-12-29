@@ -1,11 +1,16 @@
 import HeroSection from "@/components/HeroSection";
 import StatisticsSection from "@/components/StatisticsSection";
 import TechnologyCarousel from "@/components/TechnologyCarousel";
+import HardwareShowcaseSection from "@/components/HardwareShowcaseSection";
 import LearningPathCard from "@/components/LearningPathCard";
+import TrainingProcessSection from "@/components/TrainingProcessSection";
+import WhatToLearnGuide from "@/components/WhatToLearnGuide";
+import FeaturedProjectsSection from "@/components/FeaturedProjectsSection";
 import EngineeringInsights from "@/components/EngineeringInsights";
 import TestimonialSlider from "@/components/TestimonialSlider";
 import CourseFinderPreview from "@/components/CourseFinderPreview";
 import CorporateTrainingSection from "@/components/CorporateTrainingSection";
+import HomepageFAQSection from "@/components/HomepageFAQSection";
 import FinalCTASection from "@/components/FinalCTASection";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -69,6 +74,9 @@ export default function HomePage() {
       {/* SECTION 04 — TECHNOLOGIES COVERED */}
       <TechnologyCarousel />
 
+      {/* HARDWARE ECOSYSTEM — MICROCHIPS, SENSORS & BOARDS */}
+      <HardwareShowcaseSection />
+
       {/* SECTION 05 — CHOOSE YOUR PATH */}
       <section className="bg-[#F5F8FC] py-20 lg:py-[96px]">
         <div className="container-content">
@@ -94,6 +102,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* TRAINING PROCESS — 6-STAGE ENGINEERING METHODOLOGY */}
+      <TrainingProcessSection />
+
+      {/* WHAT YOU SHOULD LEARN FIRST — BRANCH-WISE GUIDE */}
+      <WhatToLearnGuide />
+
+      {/* FEATURED HARDWARE PROJECTS */}
+      <FeaturedProjectsSection />
+
       {/* SECTION 06 — ENGINEERING INSIGHTS */}
       <EngineeringInsights />
 
@@ -105,6 +122,9 @@ export default function HomePage() {
 
       {/* SECTION 09 — CORPORATE TRAINING */}
       <CorporateTrainingSection />
+
+      {/* COMMON QUESTIONS PREVIEW */}
+      <HomepageFAQSection />
 
       {/* SECTION 10 — FINAL CALL TO ACTION */}
       <FinalCTASection />

@@ -1,5 +1,6 @@
 import React from "react";
 import Breadcrumb, { BreadcrumbItem } from "./Breadcrumb";
+import { CircuitCornerAccent } from "./CircuitAccent";
 
 interface PageBannerProps {
   label?: string;
@@ -40,6 +41,7 @@ export default function PageBanner({
         }}
         aria-hidden="true"
       />
+      <CircuitCornerAccent className="absolute top-0 right-0 w-[260px]" opacity={0.2} />
 
       <div className="container-content relative z-10">
         <Breadcrumb items={breadcrumbs} dark />

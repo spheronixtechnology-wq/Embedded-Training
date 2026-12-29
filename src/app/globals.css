@@ -99,3 +99,22 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Clean printable syllabus output (browser Save as PDF) */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1b30 !important;
+  }
+  section {
+    break-inside: avoid;
+  }
+}

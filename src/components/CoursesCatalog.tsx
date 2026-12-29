@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { COURSES, ALL_COURSE_TECHNOLOGIES } from "@/data/courses";
 import CourseCard from "./CourseCard";
@@ -17,7 +18,11 @@ const DURATIONS = [
 const PER_PAGE = 9;
 
 export default function CoursesCatalog() {
-  const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+  const qParam = searchParams.get("q") ?? "";
+
+  const [lastQParam, setLastQParam] = useState(qParam);
+  const [search, setSearch] = useState(qParam);
   const [selectedLevel, setSelectedLevel] = useState<string>("All");
   const [selectedMode, setSelectedMode] = useState<string>("All");
   const [selectedDuration, setSelectedDuration] = useState<string>("all");
@@ -25,6 +30,12 @@ export default function CoursesCatalog() {
   const [sortBy, setSortBy] = useState<"default" | "shortest" | "longest" | "alpha">("default");
   const [page, setPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  if (qParam !== lastQParam) {
+    setLastQParam(qParam);
+    setSearch(qParam);
+    setPage(1);
+  }
 
   const toggleTech = (tech: string) => {
     setPage(1);

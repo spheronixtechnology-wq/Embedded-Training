@@ -62,7 +62,7 @@ export const COURSES: Course[] = [
     duration: "4 Weeks",
     durationWeeks: 4,
     mode: ["Offline", "Live Online", "Hybrid"],
-    image: "/images/arduino-board.jpg",
+    image: "/images/basic-electronics.jpg",
     shortDescription:
       "Build solid intuition for voltage, current, passive components, op-amps, transistors, power rails, and benchtop measurement.",
     fullDescription:
@@ -698,7 +698,7 @@ export const COURSES: Course[] = [
     duration: "6 Weeks",
     durationWeeks: 6,
     mode: ["Offline", "Live Online", "Hybrid"],
-    image: "/images/rtos-workstation.jpg",
+    image: "/images/sensors-chips.jpg",
     shortDescription:
       "Deploy quantized neural networks on ARM Cortex-M and ESP32-S3 microcontrollers for vibration anomaly, gesture, and audio detection.",
     fullDescription:

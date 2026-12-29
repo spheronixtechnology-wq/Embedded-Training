@@ -6,6 +6,7 @@ import { ARTICLES, getArticleBySlug, getRelatedArticles } from "@/data/articles"
 import PageBanner from "@/components/PageBanner";
 import CodeBlock from "@/components/CodeBlock";
 import ArticleCard from "@/components/ArticleCard";
+import BusTimingDiagram from "@/components/BusTimingDiagram";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -97,6 +98,10 @@ export default async function ArticleDetailPage({
                 className="object-cover"
               />
             </div>
+
+            {article.slug === "uart-spi-and-i2c-communication-explained" && (
+              <BusTimingDiagram />
+            )}
 
             {article.sections.map((sec) => (
               <section key={sec.id} id={sec.id} className="scroll-mt-28 space-y-4">

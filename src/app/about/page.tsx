@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Target, Eye, Cpu, ShieldCheck, Wrench, Users } from "lucide-react";
 import PageBanner from "@/components/PageBanner";
+import TrainingProcessSection from "@/components/TrainingProcessSection";
 import FinalCTASection from "@/components/FinalCTASection";
 import { SITE_CONFIG } from "@/data/site";
 import type { Metadata } from "next";
@@ -99,6 +100,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <TrainingProcessSection />
 
       <FinalCTASection />
     </>

@@ -11,10 +11,10 @@ export default function CourseFinderPreview() {
             Guided Selection
           </p>
           <h2 className="mt-3 text-[30px] font-extrabold leading-[1.18] tracking-[-0.02em] text-[#0B1B30] sm:text-[36px] lg:text-[40px]">
-            Choose What to Learn Next
+            Not Sure Where to Start?
           </h2>
           <p className="mt-4 text-[16.5px] leading-[1.6] text-[#526174]">
-            Not sure where to begin? Match your current background to a structured sequence or explore our full capability map.
+            Answer a few simple questions to find the right course for your level, or view all skills side by side.
           </p>
         </ScrollReveal>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { CircuitCornerAccent } from "./CircuitAccent";
 
 const ACHIEVEMENTS = [
   "Improve firmware development",
@@ -24,6 +25,7 @@ export default function CorporateTrainingSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#020D17] via-[#071829]/92 to-[#0045D8]/30"
         aria-hidden="true"
       />
+      <CircuitCornerAccent className="absolute top-0 right-0 w-[280px]" opacity={0.18} />
 
       <div className="container-content relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">

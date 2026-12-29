@@ -87,25 +87,25 @@ export default function StatisticsSection() {
         />
       </svg>
 
-      <div className="container-wide relative z-10 py-11 md:py-13">
-        <div className="grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:gap-y-0">
+      <div className="container-wide relative z-10 py-6 md:py-7">
+        <div className="grid grid-cols-2 gap-y-5 lg:grid-cols-4 lg:gap-y-0">
           {ACADEMY_STATS.map((stat, idx) => {
             const Icon = ICONS[stat.icon] ?? Cpu;
             return (
               <div
                 key={stat.id}
-                className={`flex flex-col items-center px-4 text-center sm:px-6 ${
+                className={`flex flex-col items-center px-3 text-center sm:px-5 ${
                   idx > 0 ? "lg:border-l lg:border-white/25" : ""
                 } ${idx % 2 === 1 ? "border-l border-white/20 lg:border-white/25" : ""}`}
               >
-                <Icon className="mb-3 h-7 w-7 text-white/95" strokeWidth={1.65} />
-                <div className="text-[32px] font-extrabold leading-none tracking-[-0.02em] text-white sm:text-[38px] md:text-[42px]">
+                <Icon className="mb-1.5 h-5 w-5 text-white/95" strokeWidth={1.7} />
+                <div className="text-[24px] font-extrabold leading-none tracking-[-0.02em] text-white sm:text-[28px] md:text-[30px]">
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="mt-2 text-[14.5px] font-bold tracking-[0.01em] text-white sm:text-[15.5px]">
+                <div className="mt-1.5 text-[13px] font-bold tracking-[0.01em] text-white sm:text-[14px]">
                   {stat.label}
                 </div>
-                <p className="mt-1 max-w-[200px] text-[12.5px] leading-[1.4] text-white/80">
+                <p className="mt-0.5 max-w-[185px] text-[11.5px] leading-[1.35] text-white/80">
                   {stat.description}
                 </p>
               </div>

@@ -37,13 +37,13 @@ export default function LearningPage() {
               className="h-12 w-full rounded-[6px] border border-white/20 bg-[#071829] pl-10 pr-4 text-[14.5px] text-white placeholder:text-[#7D95B2] focus:border-[#147BFF] focus:outline-none"
             />
           </div>
-          <Link
-            href="/courses"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#005BFF] px-6 text-[14.5px] font-semibold text-white hover:bg-[#0045D8]"
+          <button
+            type="submit"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#005BFF] px-6 text-[14.5px] font-semibold text-white hover:bg-[#0045D8] transition-colors cursor-pointer"
           >
-            Browse All Courses
+            Search Courses
             <ArrowRight className="h-4 w-4" />
-          </Link>
+          </button>
         </form>
       </PageBanner>
 

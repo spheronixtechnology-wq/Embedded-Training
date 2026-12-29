@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { ARTICLES } from "@/data/articles";
 import ArticleCard from "./ArticleCard";
@@ -8,8 +9,18 @@ import ArticleCard from "./ArticleCard";
 const CATEGORIES = ["All", "Architecture", "RTOS", "Protocols", "Debugging", "IoT", "Tutorials"];
 
 export default function InsightsCatalog() {
+  const searchParams = useSearchParams();
+  const catParam = searchParams.get("category");
+  const validCat = catParam && CATEGORIES.includes(catParam) ? catParam : "All";
+
+  const [lastCatParam, setLastCatParam] = useState(validCat);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(validCat);
+
+  if (validCat !== lastCatParam) {
+    setLastCatParam(validCat);
+    setCategory(validCat);
+  }
 
   const filtered = ARTICLES.filter((a) => {
     const matchCat = category === "All" || a.category === category;

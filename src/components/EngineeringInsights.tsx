@@ -17,10 +17,10 @@ export default function EngineeringInsights() {
             Engineering Insights
           </p>
           <h2 className="mt-3 text-[30px] font-extrabold leading-[1.18] tracking-[-0.02em] text-[#0B1B30] sm:text-[36px] lg:text-[40px]">
-            Engineering Insights for Real-World Embedded Systems
+            Clear Guides to Real Embedded Concepts
           </h2>
           <p className="mt-4 text-[16.5px] leading-[1.6] text-[#526174]">
-            Deep dives written from the workbench on microcontroller architecture, real-time scheduling, and hardware protocols.
+            Easy-to-follow articles explaining microcontroller architecture, task scheduling, and communication buses with code examples.
           </p>
         </ScrollReveal>
 

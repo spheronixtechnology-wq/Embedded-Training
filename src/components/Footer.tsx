@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { FOOTER_COLUMNS, SITE_CONFIG } from "@/data/site";
 import BrandLogo from "./BrandLogo";
-import Newsletter from "./Newsletter";
 
 function SocialIcon({ name }: { name: string }) {
   switch (name) {
@@ -77,27 +76,40 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#147BFF]" />
-                <span>{SITE_CONFIG.phone}</span>
-              </li>
-            </ul>
-
-            <div className="mt-6 flex items-center gap-2.5">
-              {SITE_CONFIG.socials.map((s) => (
+                <Globe className="h-4 w-4 shrink-0 text-[#147BFF]" />
                 <a
-                  key={s.name}
-                  href={s.href}
+                  href={SITE_CONFIG.website}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={s.name}
-                  className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/15 bg-[#071829] text-[#B8C9DF] transition-all duration-200 hover:border-[#147BFF] hover:bg-[#005BFF] hover:text-white"
+                  className="hover:text-white transition-colors"
                 >
-                  <SocialIcon name={s.icon} />
+                  spheronixtechnology.in
                 </a>
-              ))}
-            </div>
+              </li>
+              {SITE_CONFIG.phone && (
+                <li className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-[#147BFF]" />
+                  <span>{SITE_CONFIG.phone}</span>
+                </li>
+              )}
+            </ul>
 
-            <Newsletter />
+            {SITE_CONFIG.socials.length > 0 && (
+              <div className="mt-6 flex items-center gap-2.5">
+                {SITE_CONFIG.socials.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.name}
+                    className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-white/15 bg-[#071829] text-[#B8C9DF] transition-all duration-200 hover:border-[#147BFF] hover:bg-[#005BFF] hover:text-white"
+                  >
+                    <SocialIcon name={s.icon} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* 4 Navigation Columns (collapsible on mobile) */}
@@ -148,7 +160,7 @@ export default function Footer() {
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-[#020A12]">
         <div className="container-wide flex flex-col items-center justify-between gap-4 py-6 text-[13px] text-[#8FA5C1] md:flex-row">
-          <p>© 2026 {SITE_CONFIG.companyName} All Rights Reserved.</p>
+          <p>© 2026 {SITE_CONFIG.companyName} — All Rights Reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
