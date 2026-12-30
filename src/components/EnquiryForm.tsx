@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Info, AlertCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 interface EnquiryFormProps {
   title?: string;
@@ -25,7 +25,14 @@ export default function EnquiryForm({
   const [topic, setTopic] = useState(defaultTopic);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [submittedData, setSubmittedData] = useState<{
+    id: string;
+    emailSent: boolean;
+    name: string;
+    email: string;
+  } | null>(null);
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -40,10 +47,46 @@ export default function EnquiryForm({
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setServerError("");
     if (!validate()) return;
-    setSubmitted(true);
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          organization: org.trim(),
+          topic,
+          message: message.trim(),
+          source: variant,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setServerError(data?.error || "Unable to submit your enquiry. Please try again.");
+        return;
+      }
+
+      setSubmittedData({
+        id: data.id,
+        emailSent: Boolean(data.emailSent),
+        name: name.trim(),
+        email: email.trim(),
+      });
+    } catch {
+      setServerError(
+        "Network error while submitting. Please try again or email support@spheronixtechnology.in."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const orgLabel =
@@ -55,29 +98,31 @@ export default function EnquiryForm({
           ? "College & Current Semester"
           : "College / Company (Optional)";
 
-  if (submitted) {
+  if (submittedData) {
     return (
-      <div className="rounded-[12px] border border-[#005BFF]/25 bg-[#F5F8FC] p-7">
+      <div className="rounded-[12px] border border-emerald-200 bg-[#F5F8FC] p-7">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#005BFF]" />
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" />
           <div>
             <h3 className="text-[20px] font-bold text-[#0B1B30]">
-              Enquiry Validated (Frontend Preview)
+              Enquiry Submitted Successfully
             </h3>
             <p className="mt-2 text-[15px] leading-[1.6] text-[#526174]">
-              Thank you, <span className="font-semibold text-[#0B1B30]">{name}</span>. Your form input passed all client-side validation checks.
+              Thank you, <span className="font-semibold text-[#0B1B30]">{submittedData.name}</span>. Your details have been saved in our system.
             </p>
-            <div className="mt-4 flex items-start gap-2 rounded-[8px] border border-[#DFE6EF] bg-white p-3.5 text-[13.5px] text-[#526174]">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#005BFF]" />
-              <span>
-                This project is strictly a frontend UI build with no connected backend API or database. For real submissions, wire this form handler to your server endpoint or email directly at{" "}
-                <strong className="text-[#0B1B30]">support@spheronixtechnology.in</strong>.
-              </span>
-            </div>
+            <p className="mt-2 text-[13.5px] text-[#526174]">
+              Reference ID:{" "}
+              <span className="font-mono font-semibold text-[#0B1B30]">{submittedData.id}</span>
+            </p>
+            <p className="mt-2 text-[13.5px] text-[#526174]">
+              {submittedData.emailSent
+                ? `A confirmation email has been sent to ${submittedData.email}.`
+                : "Our team will review your request and follow up at your email address."}
+            </p>
             <button
               type="button"
               onClick={() => {
-                setSubmitted(false);
+                setSubmittedData(null);
                 setName("");
                 setEmail("");
                 setPhone("");
@@ -86,7 +131,7 @@ export default function EnquiryForm({
               }}
               className="mt-5 text-[14px] font-semibold text-[#005BFF] hover:text-[#0045D8]"
             >
-              Send another preview enquiry →
+              Send another enquiry →
             </button>
           </div>
         </div>
@@ -211,19 +256,32 @@ export default function EnquiryForm({
         )}
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {serverError && (
+        <div className="mt-4 flex items-start gap-2 rounded-[8px] border border-red-200 bg-red-50 p-3.5 text-[13.5px] text-red-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{serverError}</span>
+        </div>
+      )}
+
+      <div className="mt-5">
         <button
           type="submit"
-          className="group inline-flex h-[52px] items-center justify-center gap-2 rounded-[6px] bg-[#005BFF] px-7 text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#0045D8]"
+          disabled={submitting}
+          className="group inline-flex h-[52px] items-center justify-center gap-2 rounded-[6px] bg-[#005BFF] px-7 text-[15px] font-semibold text-white transition-all duration-200 hover:bg-[#0045D8] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
-          {submitLabel}
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending Enquiry...
+            </>
+          ) : (
+            <>
+              {submitLabel}
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </>
+          )}
         </button>
-        <span className="text-[12px] text-[#526174]">
-          Frontend validation demo — no backend connected.
-        </span>
       </div>
     </form>
   );
 }
-
