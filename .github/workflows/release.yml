@@ -1,0 +1,69 @@
+# Release Desk: tests the main branch, builds one image, and writes down its fingerprint.
+# Copy this file to .github/workflows/release.yml in your project.
+#
+# This file is part of your security. After you change it, the signer stops until a person reads the new file and
+# accepts it in Release Desk, under Integrations.
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Every action is pinned to an exact commit, so nobody can swap it under the same name.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Replace the next three steps with the checks of your own project.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run lint
+
+  image:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Name the image after this repository, in small letters
+        id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          push: true
+          provenance: false
+          # The servers compare this note with the reviewed code, and refuse the image when it is missing or different.
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          tags: ${{ steps.name.outputs.image }}:${{ github.sha }}
+      - name: Write down which image belongs to this commit
+        env:
+          IMAGE: ${{ steps.build.outputs.digest }}
+        run: printf '{"image":"%s","commit":"%s"}' "$IMAGE" "$GITHUB_SHA" > image.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-desk
+          path: image.json
+          if-no-files-found: error
+          retention-days: 30
