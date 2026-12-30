@@ -160,7 +160,7 @@ export default function Footer() {
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 bg-[#020A12]">
         <div className="container-wide flex flex-col items-center justify-between gap-4 py-6 text-[13px] text-[#8FA5C1] md:flex-row">
-          <p>© 2026 {SITE_CONFIG.companyName} — All Rights Reserved.</p>
+          <p>© 2026 {SITE_CONFIG.companyName} — All Rights Reserved test 1 hello.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
